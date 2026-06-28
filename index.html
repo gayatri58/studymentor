@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Antigravity Study - Premium Study Planner</title>
+  <!-- Google Fonts: Outfit -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Lucide Icons -->
+  <script src="https://cdn.jsdelivr.net/npm/lucide/dist/umd/lucide.min.js"></script>
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="dark-theme">
+  <!-- App Container -->
+  <div class="app-container">
+    
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="logo">
+          <div class="logo-icon">▲</div>
+          <span class="logo-text">Antigravity<span>Study</span></span>
+        </div>
+      </div>
+      
+      <nav class="sidebar-nav">
+        <button class="nav-item active" data-tab="dashboard" id="nav-dashboard">
+          <i data-lucide="layout-dashboard"></i>
+          <span>Dashboard</span>
+        </button>
+        <button class="nav-item" data-tab="planner" id="nav-planner">
+          <i data-lucide="calendar-todo"></i>
+          <span>Study Planner</span>
+        </button>
+        <button class="nav-item" data-tab="pomodoro" id="nav-pomodoro">
+          <i data-lucide="timer"></i>
+          <span>Pomodoro</span>
+        </button>
+        <button class="nav-item" data-tab="flashcards" id="nav-flashcards">
+          <i data-lucide="layers"></i>
+          <span>Flashcards</span>
+        </button>
+        <button class="nav-item" data-tab="quizzes" id="nav-quizzes">
+          <i data-lucide="graduation-cap"></i>
+          <span>Quiz Maker</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button id="theme-toggle" class="theme-toggle-btn" title="Toggle Theme">
+          <i data-lucide="sun" class="sun-icon"></i>
+          <i data-lucide="moon" class="moon-icon"></i>
+          <span>Light Mode</span>
+        </button>
+        <div class="user-profile">
+          <div class="profile-avatar">S</div>
+          <div class="profile-info">
+            <span class="profile-name">Student Space</span>
+            <span class="profile-role">Focus Level: Gold</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      
+      <!-- Top Header / Bar -->
+      <header class="top-header">
+        <div class="welcome-section">
+          <h1 id="greeting-title">Focus & Learn</h1>
+          <p class="subtitle" id="motivation-quote">"The secret of getting ahead is getting started."</p>
+        </div>
+        <div class="header-actions">
+          <div class="quick-status-pill">
+            <span class="pulse-dot"></span>
+            <span id="active-pomodoro-status">Timer Idle</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- View Sections -->
+      <div class="views-container">
+        
+        <!-- SECTION: DASHBOARD -->
+        <section id="dashboard-view" class="view-section active">
+          <!-- Stats Grid -->
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-icon purple"><i data-lucide="check-square"></i></div>
+              <div class="stat-details">
+                <span class="stat-value" id="stats-tasks-completed">0</span>
+                <span class="stat-label">Tasks Completed</span>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon red"><i data-lucide="hourglass"></i></div>
+              <div class="stat-details">
+                <span class="stat-value" id="stats-pomodoro-sessions">0</span>
+                <span class="stat-label">Focus Sessions</span>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon blue"><i data-lucide="bookmark"></i></div>
+              <div class="stat-details">
+                <span class="stat-value" id="stats-cards-studied">0</span>
+                <span class="stat-label">Flashcards Reviewed</span>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon green"><i data-lucide="award"></i></div>
+              <div class="stat-details">
+                <span class="stat-value" id="stats-quizzes-taken">0</span>
+                <span class="stat-label">Quizzes Completed</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dashboard Interactive Content -->
+          <div class="dashboard-content-grid">
+            <!-- Left Side: Task Progress and Pomodoro Overview -->
+            <div class="grid-col-left">
+              <div class="content-panel glass-panel">
+                <h3 class="panel-title"><i data-lucide="target"></i> Today's Focus Progress</h3>
+                <div class="progress-container-large">
+                  <div class="circular-progress-bar">
+                    <svg class="progress-ring-svg" width="120" height="120">
+                      <circle class="progress-ring-bg" stroke="var(--bg-card-border)" stroke-width="8" fill="transparent" r="50" cx="60" cy="60"/>
+                      <circle class="progress-ring-bar" id="dashboard-progress-ring" stroke="var(--color-primary)" stroke-width="8" fill="transparent" r="50" cx="60" cy="60"/>
+                    </svg>
+                    <div class="progress-ring-text">
+                      <span id="dashboard-progress-percentage">0%</span>
+                      <span class="small-label">Tasks Done</span>
+                    </div>
+                  </div>
+                  <div class="progress-summary-details">
+                    <p>You have completed <strong id="dashboard-tasks-ratio">0 of 0</strong> tasks scheduled for today.</p>
+                    <div class="subject-breakdowns" id="dashboard-subject-distribution">
+                      <!-- Subject distribution pills will be injected here -->
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Quick Pomodoro Widget -->
+              <div class="content-panel glass-panel pomodoro-widget-panel">
+                <div class="widget-header">
+                  <h3 class="panel-title"><i data-lucide="clock"></i> Pomodoro Quick Start</h3>
+                  <button class="text-btn" onclick="app.switchTab('pomodoro')">View Full Timer →</button>
+                </div>
+                <div class="pomodoro-widget-body">
+                  <div class="widget-timer-display" id="widget-timer-time">25:00</div>
+                  <div class="widget-timer-controls">
+                    <button class="btn btn-primary btn-sm" id="widget-timer-play-btn"><i data-lucide="play"></i> Start</button>
+                    <button class="btn btn-secondary btn-sm" id="widget-timer-reset-btn"><i data-lucide="rotate-ccw"></i> Reset</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Side: Spaced Repetition Reminders & Schedule -->
+            <div class="grid-col-right">
+              <div class="content-panel glass-panel review-reminders-panel">
+                <h3 class="panel-title"><i data-lucide="bell"></i> Spaced Repetition Reminders</h3>
+                <div class="reminder-list" id="dashboard-reminder-list">
+                  <!-- Dynamic reminder notifications (e.g. "Biology Quiz due for review") -->
+                  <div class="empty-state">
+                    <i data-lucide="calendar-check"></i>
+                    <p>All caught up! No quizzes or flashcards scheduled for review right now.</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="content-panel glass-panel upcoming-tasks-panel">
+                <h3 class="panel-title"><i data-lucide="list-todo"></i> Priority Tasks</h3>
+                <div class="upcoming-list" id="dashboard-priority-tasks">
+                  <!-- Top 3 pending high priority tasks -->
+                  <div class="empty-state">
+                    <i data-lucide="sparkles"></i>
+                    <p>No pending priority tasks. Add some in the Study Planner!</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION: STUDY PLANNER (TODO LIST) -->
+        <section id="planner-view" class="view-section">
+          <div class="section-header">
+            <h2>Study Planner &amp; Task Manager</h2>
+            <button class="btn btn-primary" id="open-add-task-btn"><i data-lucide="plus"></i> Add New Task</button>
+          </div>
+
+          <div class="planner-layout">
+            <!-- Planner Filter Bar -->
+            <div class="filter-sidebar glass-panel">
+              <h4 class="filter-title">Filters</h4>
+              <div class="filter-group">
+                <span class="filter-group-label">Status</span>
+                <button class="filter-btn active" data-filter-status="all">All Tasks</button>
+                <button class="filter-btn" data-filter-status="pending">Pending</button>
+                <button class="filter-btn" data-filter-status="completed">Completed</button>
+              </div>
+              <div class="filter-group">
+                <span class="filter-group-label">Priority</span>
+                <button class="filter-btn" data-filter-priority="all">All Priorities</button>
+                <button class="filter-btn" data-filter-priority="High">High</button>
+                <button class="filter-btn" data-filter-priority="Medium">Medium</button>
+                <button class="filter-btn" data-filter-priority="Low">Low</button>
+              </div>
+              <div class="filter-group">
+                <span class="filter-group-label">Subject / Category</span>
+                <div id="subject-filter-list" class="subject-pill-list">
+                  <!-- Dynamic subjects list injected here -->
+                </div>
+              </div>
+            </div>
+
+            <!-- Planner Main Todo List -->
+            <div class="todo-list-container glass-panel">
+              <div class="todo-list-header">
+                <span id="todo-count-display">Showing 0 Tasks</span>
+                <button class="text-btn" id="clear-completed-btn">Clear Completed</button>
+              </div>
+              <div class="todo-items-list" id="todo-items-list">
+                <!-- Todo list items injected here -->
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION: POMODORO TIMER -->
+        <section id="pomodoro-view" class="view-section">
+          <div class="section-header">
+            <h2>Focus Pomodoro Timer</h2>
+            <span class="pomodoro-streak">Daily Target: <strong id="pomodoro-target-display">0/4 sessions</strong></span>
+          </div>
+
+          <div class="pomodoro-layout glass-panel">
+            <!-- Timer Modes -->
+            <div class="timer-mode-selector">
+              <button class="mode-btn active" data-mode="pomodoro">Study Focus</button>
+              <button class="mode-btn" data-mode="shortBreak">Short Break</button>
+              <button class="mode-btn" data-mode="longBreak">Long Break</button>
+            </div>
+
+            <!-- Central Clock -->
+            <div class="timer-display-container">
+              <div class="pomodoro-circle-timer">
+                <svg class="pomodoro-ring-svg" width="300" height="300">
+                  <circle class="pomodoro-ring-bg" stroke="var(--bg-card-border)" stroke-width="12" fill="transparent" r="130" cx="150" cy="150"/>
+                  <circle class="pomodoro-ring-bar" id="pomodoro-progress-bar" stroke="var(--color-primary)" stroke-width="12" fill="transparent" r="130" cx="150" cy="150"/>
+                </svg>
+                <div class="pomodoro-time-text" id="pomodoro-time-display">25:00</div>
+                <div class="pomodoro-mode-text" id="pomodoro-mode-label">Focus Time</div>
+              </div>
+            </div>
+
+            <!-- Timer Controls -->
+            <div class="timer-controls">
+              <button class="btn btn-secondary btn-icon" id="pomodoro-reset-btn" title="Reset Session"><i data-lucide="rotate-ccw"></i></button>
+              <button class="btn btn-primary btn-lg" id="pomodoro-play-btn"><i data-lucide="play"></i> Start Session</button>
+              <button class="btn btn-secondary btn-icon" id="pomodoro-skip-btn" title="Skip Session"><i data-lucide="skip-forward"></i></button>
+            </div>
+
+            <!-- Settings Accordion -->
+            <div class="pomodoro-settings-container">
+              <div class="settings-title"><i data-lucide="sliders"></i> Customize Session Lengths</div>
+              <div class="settings-grid">
+                <div class="settings-control">
+                  <label for="input-focus-time">Focus (min)</label>
+                  <input type="number" id="input-focus-time" value="25" min="1" max="120">
+                </div>
+                <div class="settings-control">
+                  <label for="input-short-break">Short Break (min)</label>
+                  <input type="number" id="input-short-break" value="5" min="1" max="60">
+                </div>
+                <div class="settings-control">
+                  <label for="input-long-break">Long Break (min)</label>
+                  <input type="number" id="input-long-break" value="15" min="1" max="60">
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION: FLASHCARDS -->
+        <section id="flashcards-view" class="view-section">
+          <div class="section-header">
+            <h2>Flashcard Study Decks</h2>
+            <button class="btn btn-primary" id="open-create-deck-btn"><i data-lucide="plus"></i> New Study Deck</button>
+          </div>
+
+          <!-- Decks Library Grid -->
+          <div class="decks-grid" id="decks-grid">
+            <!-- Dynamic Decks injected here -->
+          </div>
+
+          <!-- DECK DETAILS / EDIT VIEW (Hidden by default) -->
+          <div class="deck-editor-container glass-panel hidden" id="deck-editor-container">
+            <div class="deck-editor-header">
+              <button class="text-btn back-btn" id="deck-editor-back-btn"><i data-lucide="arrow-left"></i> Back to Decks</button>
+              <h3 id="editing-deck-title">Deck: Biology Essentials</h3>
+              <button class="btn btn-primary btn-sm" id="open-add-card-btn"><i data-lucide="plus-circle"></i> Add Flashcard</button>
+            </div>
+            
+            <div class="cards-list-table">
+              <div class="cards-list-header">
+                <span>Front Side</span>
+                <span>Back Side</span>
+                <span>Actions</span>
+              </div>
+              <div class="cards-list-body" id="cards-list-body">
+                <!-- Cards rows injected here -->
+              </div>
+            </div>
+          </div>
+
+          <!-- ACTIVE STUDY MODE SCREEN (Overlay/Modal style) -->
+          <div class="study-overlay hidden" id="study-overlay">
+            <div class="study-container glass-panel">
+              <div class="study-header">
+                <span id="study-deck-name">Studying: Chemistry</span>
+                <span id="study-progress-count">Card 1 of 10</span>
+                <button class="icon-btn-close" id="close-study-btn"><i data-lucide="x"></i></button>
+              </div>
+
+              <!-- Flip Card Component -->
+              <div class="study-card-wrapper">
+                <div class="flip-card" id="flip-card-element">
+                  <div class="flip-card-inner">
+                    <!-- Front -->
+                    <div class="flip-card-front">
+                      <div class="card-side-label">QUESTION</div>
+                      <div class="card-text-display" id="study-card-front-text">What is the atomic number of Carbon?</div>
+                      <div class="card-hint-prompt">Click to flip card</div>
+                    </div>
+                    <!-- Back -->
+                    <div class="flip-card-back">
+                      <div class="card-side-label">ANSWER</div>
+                      <div class="card-text-display" id="study-card-back-text">6</div>
+                      <div class="card-hint-prompt">Click to flip card back</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Study Rating Controls -->
+              <div class="study-actions-container">
+                <button class="btn btn-secondary btn-wide" id="show-answer-btn">Show Answer</button>
+                
+                <div class="difficulty-rating-buttons hidden" id="difficulty-rating-buttons">
+                  <span class="rating-prompt-text">How well did you recall this?</span>
+                  <div class="rating-row">
+                    <button class="btn btn-rating red" data-rating="hard">
+                      <span class="emoji">😓</span>
+                      <span>Hard</span>
+                    </button>
+                    <button class="btn btn-rating yellow" data-rating="good">
+                      <span class="emoji">😐</span>
+                      <span>Good</span>
+                    </button>
+                    <button class="btn btn-rating green" data-rating="easy">
+                      <span class="emoji">😄</span>
+                      <span>Easy</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION: QUIZ MAKER -->
+        <section id="quizzes-view" class="view-section">
+          <div class="section-header">
+            <h2>Spaced Repetition Quizzes</h2>
+            <button class="btn btn-primary" id="open-create-quiz-btn"><i data-lucide="plus"></i> Make New Quiz</button>
+          </div>
+
+          <!-- Quiz Catalog -->
+          <div class="quizzes-grid" id="quizzes-grid">
+            <!-- Dynamic quizzes injected here -->
+          </div>
+
+          <!-- CREATE/EDIT QUIZ DESIGNER PANEL (Hidden by default) -->
+          <div class="quiz-designer-panel glass-panel hidden" id="quiz-designer-panel">
+            <div class="designer-header">
+              <button class="text-btn back-btn" id="quiz-designer-back-btn"><i data-lucide="arrow-left"></i> Back to Quizzes</button>
+              <h3 id="quiz-designer-title">Create Study Quiz</h3>
+            </div>
+            
+            <form id="quiz-builder-form" class="quiz-builder-form">
+              <div class="form-row-split">
+                <div class="form-field">
+                  <label for="quiz-title-input">Quiz Name</label>
+                  <input type="text" id="quiz-title-input" required placeholder="e.g. History Midterm Review">
+                </div>
+                <div class="form-field">
+                  <label for="quiz-subject-input">Subject</label>
+                  <input type="text" id="quiz-subject-input" required placeholder="e.g., History, Physics">
+                </div>
+              </div>
+
+              <div class="quiz-questions-builder">
+                <h4>Questions List</h4>
+                <div id="designer-questions-container">
+                  <!-- Questions inputs dynamically stacked here -->
+                </div>
+                <button type="button" class="btn btn-secondary btn-sm" id="designer-add-question-btn"><i data-lucide="plus-circle"></i> Add Question</button>
+              </div>
+
+              <div class="form-actions">
+                <button type="button" class="btn btn-secondary" id="cancel-quiz-btn">Cancel</button>
+                <button type="submit" class="btn btn-primary" id="save-quiz-btn">Save Quiz</button>
+              </div>
+            </form>
+          </div>
+
+          <!-- ACTIVE QUIZ PLAYBACK OVERLAY (Hidden by default) -->
+          <div class="quiz-player-overlay hidden" id="quiz-player-overlay">
+            <div class="quiz-player-card glass-panel">
+              <div class="quiz-player-header">
+                <div class="quiz-meta-info">
+                  <h3 id="player-quiz-name">Biology Fundamentals</h3>
+                  <span class="quiz-tag" id="player-quiz-subject">Biology</span>
+                </div>
+                <button class="icon-btn-close" id="close-quiz-player-btn"><i data-lucide="x"></i></button>
+              </div>
+
+              <!-- Quiz Progress Bar -->
+              <div class="quiz-progress-bar-wrapper">
+                <div class="progress-bar-track">
+                  <div class="progress-bar-fill" id="player-quiz-progress-fill" style="width: 0%;"></div>
+                </div>
+                <div class="progress-ratio-labels">
+                  <span id="player-question-number-label">Question 1 of 10</span>
+                  <span id="player-timer-label"><i data-lucide="hourglass"></i> 00:00</span>
+                </div>
+              </div>
+
+              <!-- Question Container -->
+              <div class="quiz-question-box">
+                <p class="question-text" id="player-question-text">What is the powerhouse of the cell?</p>
+                <div class="quiz-options-list" id="player-options-list">
+                  <!-- Options buttons injected here -->
+                </div>
+              </div>
+
+              <!-- Navigation & Result feedback -->
+              <div class="quiz-navigation-panel">
+                <div class="answer-feedback-text hidden" id="player-feedback-text">
+                  Correct Answer Selected!
+                </div>
+                <button class="btn btn-primary hidden" id="player-next-btn">Next Question <i data-lucide="arrow-right"></i></button>
+              </div>
+            </div>
+          </div>
+
+          <!-- QUIZ RESULTS OVERLAY -->
+          <div class="quiz-results-overlay hidden" id="quiz-results-overlay">
+            <div class="results-card glass-panel">
+              <i data-lucide="trophy" class="trophy-icon"></i>
+              <h2>Quiz Finished!</h2>
+              <p class="results-score-label">Your Score</p>
+              <div class="results-score-badge" id="results-score-badge">8/10</div>
+              <p class="results-percentage" id="results-percentage-badge">80%</p>
+              <p class="results-comment" id="results-comment">Great Job! You have a solid grasp on these concepts.</p>
+              
+              <!-- Spaced repetition scheduler suggestion -->
+              <div class="spaced-rep-info">
+                <i data-lucide="calendar"></i>
+                <div>
+                  <strong>Spaced Repetition Scheduled</strong>
+                  <p id="spaced-rep-schedule-text">Next review set for tomorrow. We'll remind you in the dashboard!</p>
+                </div>
+              </div>
+
+              <div class="results-actions">
+                <button class="btn btn-primary" id="results-done-btn">Back to Quizzes</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- TASK MODAL (Create/Edit Task) -->
+  <div class="modal hidden" id="task-modal">
+    <div class="modal-content glass-panel">
+      <div class="modal-header">
+        <h3 id="task-modal-title">Create New Task</h3>
+        <button class="modal-close-btn" id="close-task-modal-btn"><i data-lucide="x"></i></button>
+      </div>
+      <form id="task-form">
+        <div class="form-field">
+          <label for="task-title-input">Task Title</label>
+          <input type="text" id="task-title-input" required placeholder="e.g. Study Mitochondria structure">
+        </div>
+        <div class="form-row-split">
+          <div class="form-field">
+            <label for="task-subject-input">Subject / Category</label>
+            <input type="text" id="task-subject-input" required list="common-subjects" placeholder="e.g. Biology, Chemistry, Math">
+            <datalist id="common-subjects">
+              <option value="Biology">
+              <option value="Chemistry">
+              <option value="Physics">
+              <option value="Mathematics">
+              <option value="Computer Science">
+              <option value="Literature">
+              <option value="History">
+            </datalist>
+          </div>
+          <div class="form-field">
+            <label for="task-priority-input">Priority</label>
+            <select id="task-priority-input">
+              <option value="High">High</option>
+              <option value="Medium" selected>Medium</option>
+              <option value="Low">Low</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-field">
+          <label for="task-date-input">Due Date &amp; Time</label>
+          <input type="datetime-local" id="task-date-input">
+        </div>
+        <div class="form-actions">
+          <button type="button" class="btn btn-secondary" id="cancel-task-btn">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Task</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- DECK MODAL (Create Deck) -->
+  <div class="modal hidden" id="deck-modal">
+    <div class="modal-content glass-panel">
+      <div class="modal-header">
+        <h3>Create Flashcard Deck</h3>
+        <button class="modal-close-btn" id="close-deck-modal-btn"><i data-lucide="x"></i></button>
+      </div>
+      <form id="deck-form">
+        <div class="form-field">
+          <label for="deck-title-input">Deck Name</label>
+          <input type="text" id="deck-title-input" required placeholder="e.g. Chemistry Formulas">
+        </div>
+        <div class="form-field">
+          <label for="deck-subject-input">Subject</label>
+          <input type="text" id="deck-subject-input" required placeholder="e.g. Chemistry">
+        </div>
+        <div class="form-actions">
+          <button type="button" class="btn btn-secondary" id="cancel-deck-btn">Cancel</button>
+          <button type="submit" class="btn btn-primary">Create Deck</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- FLASHCARD MODAL (Add Card to Deck) -->
+  <div class="modal hidden" id="card-modal">
+    <div class="modal-content glass-panel">
+      <div class="modal-header">
+        <h3>Add Flashcard</h3>
+        <button class="modal-close-btn" id="close-card-modal-btn"><i data-lucide="x"></i></button>
+      </div>
+      <form id="card-form">
+        <div class="form-field">
+          <label for="card-front-input">Front Side (Question / Concept)</label>
+          <textarea id="card-front-input" rows="3" required placeholder="e.g. What is the Ideal Gas Law formula?"></textarea>
+        </div>
+        <div class="form-field">
+          <label for="card-back-input">Back Side (Answer / Definition)</label>
+          <textarea id="card-back-input" rows="3" required placeholder="e.g. PV = nRT"></textarea>
+        </div>
+        <div class="form-actions">
+          <button type="button" class="btn btn-secondary" id="cancel-card-btn">Cancel</button>
+          <button type="submit" class="btn btn-primary">Add Card</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification Wrapper -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- Scripts -->
+  <script src="components/todo.js"></script>
+  <script src="components/pomodoro.js"></script>
+  <script src="components/flashcards.js"></script>
+  <script src="components/quiz.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

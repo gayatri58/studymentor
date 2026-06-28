@@ -1,0 +1,21 @@
+# Node modules (if used in future)
+node_modules/
+
+# OS system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor/IDE folders
+.vscode/
+.idea/
+*.suo
+*.user
+
+# Logs
+*.log
+npm-debug.log*
+
+# Python server artifacts
+__pycache__/
+*.pyc
