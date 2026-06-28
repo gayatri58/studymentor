@@ -2,7 +2,7 @@
 
 <div align="center">
 
-![StudyMentor Banner](https://img.shields.io/badge/StudyMentor-v1.0.0-7aa2f7?style=for-the-badge&logo=bookstack&logoColor=white)
+![StudyMentor Banner](https://img.shields.io/badge/AntigravityStudy-v1.0.0-7aa2f7?style=for-the-badge&logo=bookstack&logoColor=white)
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
 ![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
@@ -10,7 +10,7 @@
 
 **A full-featured, zero-dependency study companion with Pomodoro Timer, Flashcards, Quiz Maker, and Smart Task Planner — all in a premium glassmorphic UI.**
 
-[🚀 Live Demo](#) • [📖 Documentation](#-detailed-feature-guide) • [🛠️ Installation](#%EF%B8%8F-installation--local-setup)
+[🚀 Live Demo](https://gayatri58.github.io/antigravity-study-planner/) • [📖 Documentation](#-detailed-feature-guide) • [🛠️ Installation](#%EF%B8%8F-installation--local-setup)
 
 </div>
 
@@ -325,8 +325,8 @@ flowchart LR
 ### Option 1 — Python (Recommended)
 ```bash
 # Clone the repository
-git clone https://github.com/gayatri58/studymentor.git
-cd studymentor
+git clone https://github.com/gayatri58/antigravity-study-planner.git
+cd antigravity-study-planner
 
 # Start local server
 python -m http.server 8000
@@ -436,6 +436,9 @@ This project is licensed under the **MIT License** — see the [LICENSE](LICENSE
 ---
 
 ## 👩‍💻 Author
+
+| 🐙 **GitHub Repo** | [github.com/gayatri58/antigravity-study-planner](https://github.com/gayatri58/antigravity-study-planner) |
+| 🌐 **Live Demo** | [gayatri58.github.io/antigravity-study-planner](https://gayatri58.github.io/antigravity-study-planner/) |
 
 **Gayatri** — [@gayatri58](https://github.com/gayatri58)
 
